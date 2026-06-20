@@ -1,0 +1,29 @@
+# Generated scenario data (recreated on each run)
+godot_sim/scenario.json
+showcase/city_3d/data/scenario.json
+data/simulated/
+data/raw/
+
+# Large datasets (EuRoC images etc — too big for GitHub)
+data/datasets/
+
+# Godot cache
+godot_sim/.godot/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+venv/
+env/
+
+# Logs / scratch
+*.txt
+*.log
+scratch/
+
+# OS
+.DS_Store
+Thumbs.db

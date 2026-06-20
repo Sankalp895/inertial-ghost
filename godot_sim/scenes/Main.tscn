@@ -1,0 +1,108 @@
+[gd_scene load_steps=2 format=3 uid="uid://b3kmx7xq2gv4p"]
+
+[ext_resource type="Script" path="res://scripts/Main.gd" id="1_main"]
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+
+[node name="DirectionalLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.35355, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 50, 80, 50)
+light_color = Color(0.9, 1.0, 0.85, 1)
+light_energy = 1.2
+shadow_enabled = true
+
+[node name="AmbientLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 40, 50)
+light_color = Color(0.1, 0.3, 0.1, 1)
+light_energy = 0.4
+omni_range = 200.0
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.766044, 0.642788, 0, -0.642788, 0.766044, 50, 80, 120)
+fov = 60.0
+near = 0.1
+far = 1000.0
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="TelemetryPanel" type="PanelContainer" parent="HUD"]
+anchors_preset = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 300.0
+offset_bottom = 280.0
+
+[node name="VBox" type="VBoxContainer" parent="HUD/TelemetryPanel"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="HUD/TelemetryPanel/VBox"]
+text = "INERTIAL GHOST"
+add_theme_font_size_override = 16
+
+[node name="FrameLabel" type="Label" parent="HUD/TelemetryPanel/VBox"]
+name = "FrameLabel"
+text = "Frame: 0 / 900"
+
+[node name="ModeLabel" type="Label" parent="HUD/TelemetryPanel/VBox"]
+name = "ModeLabel"
+text = "Mode: GPS ACTIVE"
+
+[node name="GPSLabel" type="Label" parent="HUD/TelemetryPanel/VBox"]
+name = "GPSLabel"
+text = "GPS Signal: 1.00"
+
+[node name="EKFLabel" type="Label" parent="HUD/TelemetryPanel/VBox"]
+name = "EKFLabel"
+text = "EKF Conf: 0.95"
+
+[node name="FeatLabel" type="Label" parent="HUD/TelemetryPanel/VBox"]
+name = "FeatLabel"
+text = "VIO Features: 320"
+
+[node name="DriftLabel" type="Label" parent="HUD/TelemetryPanel/VBox"]
+name = "DriftLabel"
+text = "IMU Drift: 0.0 m"
+
+[node name="AltLabel" type="Label" parent="HUD/TelemetryPanel/VBox"]
+name = "AltLabel"
+text = "Altitude: 0.0 m"
+
+[node name="SpeedLabel" type="Label" parent="HUD/TelemetryPanel/VBox"]
+name = "SpeedLabel"
+text = "Speed: 0.0 m/s"
+
+[node name="ControlsPanel" type="PanelContainer" parent="HUD"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -130.0
+offset_right = 350.0
+offset_bottom = -10.0
+grow_vertical = 0
+
+[node name="VBox2" type="VBoxContainer" parent="HUD/ControlsPanel"]
+layout_mode = 2
+
+[node name="CtrlTitle" type="Label" parent="HUD/ControlsPanel/VBox2"]
+text = "CONTROLS"
+
+[node name="Ctrl1" type="Label" parent="HUD/ControlsPanel/VBox2"]
+text = "SPACE  Play / Pause"
+
+[node name="Ctrl2" type="Label" parent="HUD/ControlsPanel/VBox2"]
+text = "R      Reset"
+
+[node name="Ctrl3" type="Label" parent="HUD/ControlsPanel/VBox2"]
+text = "F      Follow drone"
+
+[node name="Ctrl4" type="Label" parent="HUD/ControlsPanel/VBox2"]
+text = "O      Orbit view"
+
+[node name="Ctrl5" type="Label" parent="HUD/ControlsPanel/VBox2"]
+text = "N / B  Step fwd / back"
+
+[node name="Ctrl6" type="Label" parent="HUD/ControlsPanel/VBox2"]
+text = "+/-    Sim speed"
